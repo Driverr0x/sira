@@ -490,7 +490,7 @@ Claude Code ne code aucune de ces tâches : quand il repère un travail hors de 
 
 ## I3. Modale Indice et branchement des 3 indices
 
-- **Pris par :** —
+- **Pris par :** fatao
 - **Maquette :** PNG 15, page 17 du PDF (et PNG 4 et 5 pour le bouton Indice)
 - **Interrupteur :** `hints`
 - **Dépend de :** tâche D3 (modale « Pas assez de Cauris »)

@@ -1,4 +1,5 @@
 import type { RegionStatus } from '@/engine/classic'
+import type { HintId } from '@/engine/config'
 
 const numberFormat = new Intl.NumberFormat('fr-FR')
 const plural = (count: number, one: string, many: string) => (Math.abs(count) > 1 ? many : one)
