@@ -167,6 +167,18 @@ export const fr = {
     button: 'Jouer en Classique',
   },
 
+  hint: {
+    title: 'Utiliser un indice',
+    labels: {
+      eliminer_2: 'Éliminer 2 mauvaises réponses',
+      retirer_leurre: 'Retirer un leurre',
+      placer_lettre: 'Placer une lettre',
+    } satisfies Record<HintId, string>,
+    missing: (amount: number) => `il te manque ${numberFormat.format(amount)}`,
+    nothingLeft: 'plus rien à retirer',
+    close: 'Fermer',
+  },
+
   library: {
     title: 'Bibliothèque',
     subtitle: (count: number) => `Anecdotes débloquées · ${count}`,
