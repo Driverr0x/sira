@@ -59,6 +59,11 @@ if (import.meta.env.DEV) {
     component: () => import('@/screens/ChampionLockedModal.vue'),
     props: { open: true, points: 62, required: 100 },
   })
+  routes.push({
+    path: '/dev/run-termine',
+    component: () => import('@/screens/RunDoneScreen.vue'),
+    props: { score: 145, isRecord: true, correct: 12, total: 15, bestStreak: 6 },
+  })
 }
 
 // Bibliothèque : la route n'existe que si la fonctionnalité est livrée (src/config/features.ts).
