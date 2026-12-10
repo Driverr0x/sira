@@ -9,7 +9,7 @@ export const features = {
   /** Bibliothèque des anecdotes, et son accès depuis le Hub. */
   library: false,
   /** Écran Paramètres (son, réinitialisation). */
-  settings: false,
+  settings: true,
   /** Mode Champion (sinon sa carte du Hub est verrouillée avec « Bientôt »). */
   champion: false,
   /** Mode Maître (sinon sa carte du Hub est verrouillée avec « Bientôt »). */

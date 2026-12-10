@@ -4,6 +4,8 @@
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Settings } from 'lucide-vue-next'
+import { RouterLink } from 'vue-router'
 import CauriChip from '@/components/CauriChip.vue'
 import ModeCard from '@/components/ModeCard.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
@@ -68,7 +70,20 @@ const otherModes = computed<Mode[]>(() => [
 <template>
   <main class="hub">
     <ScreenHeader :title="fr.appName" brand>
-      <template #end><CauriChip :amount="player.profile.cauris" /></template>
+      <template #end>
+        <div class="hub__header-actions">
+          <!-- Le lien disparaît avec la fonctionnalité, comme la route associée. -->
+          <RouterLink
+            v-if="features.settings"
+            class="hub__settings"
+            :to="{ name: 'settings' }"
+            :aria-label="fr.settings.title"
+          >
+            <Settings :size="22" aria-hidden="true" />
+          </RouterLink>
+          <CauriChip :amount="player.profile.cauris" />
+        </div>
+      </template>
     </ScreenHeader>
 
     <p class="hub__intro">{{ fr.hub.chooseMode }}</p>
@@ -109,5 +124,23 @@ const otherModes = computed<Mode[]>(() => [
   flex-direction: column;
   gap: var(--space-12);
   margin-top: var(--space-24);
+}
+
+.hub__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.hub__settings {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-high);
+  text-decoration: none;
 }
 </style>
