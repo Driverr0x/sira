@@ -5,7 +5,6 @@ import { useGameStore } from '@/stores/game'
 import { usePlayerStore } from '@/stores/player'
 import { useProgressStore } from '@/stores/progress'
 import { useSettingsStore } from '@/stores/settings'
-import { features } from '@/config/features'
 import HubScreen from '@/screens/HubScreen.vue'
 import SplashScreen from '@/screens/SplashScreen.vue'
 
