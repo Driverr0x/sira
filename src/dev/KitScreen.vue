@@ -14,6 +14,7 @@ import InfoCard from '@/components/InfoCard.vue'
 import LetterSlot from '@/components/LetterSlot.vue'
 import LetterTile from '@/components/LetterTile.vue'
 import ModeCard from '@/components/ModeCard.vue'
+import PatternBand from '@/components/PatternBand.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ScreenHeader from '@/components/ScreenHeader.vue'
 import AnswerReveal from '@/components/AnswerReveal.vue'
@@ -265,8 +266,8 @@ function log(name: string) {
           <figcaption>{{ states.urgent }}</figcaption>
         </figure>
         <figure>
-          <ChronoRing :seconds="0" :total="1" :show-unit="false" />
-          <figcaption>{{ states.noUnit }}</figcaption>
+          <ChronoRing :seconds="0" :total="1" expired :show-unit="false" />
+          <figcaption>{{ states.expired }}</figcaption>
         </figure>
       </div>
     </section>
@@ -322,6 +323,14 @@ function log(name: string) {
     </section>
 
     <section class="kit__section">
+      <h2>PatternBand</h2>
+      <figure>
+        <PatternBand />
+        <figcaption>{{ states.pattern }}</figcaption>
+      </figure>
+    </section>
+
+    <section class="kit__section">
       <h2>InfoCard</h2>
       <div class="kit__stack">
         <figure>
@@ -344,6 +353,10 @@ function log(name: string) {
         <figure>
           <TagPill>{{ demo.tagStreak }}</TagPill>
           <figcaption>neutral</figcaption>
+        </figure>
+        <figure>
+          <TagPill variant="reward">{{ demo.tagRecord }}</TagPill>
+          <figcaption>reward</figcaption>
         </figure>
       </div>
     </section>

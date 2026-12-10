@@ -28,7 +28,7 @@ export const kit = {
     segmented: 'segmentée (17 cases)',
     normal: 'normal',
     urgent: 'urgent (5 s ou moins)',
-    noUnit: 'sans « sec » (show-unit à false)',
+    expired: 'terminé (expired), sans « sec »',
     withBack: 'avec retour et zone à droite',
     withoutBack: 'sans retour',
     lockedClickable: 'verrouillée, cliquable (lockedClickable)',
@@ -39,6 +39,7 @@ export const kit = {
     imagesMissing: 'images absentes (npm run content pas lancé) : cases de secours',
     withPattern: 'avec bande',
     withoutPattern: 'sans bande',
+    pattern: 'bande de motif (rouge, jaune, vert)',
   },
 
   modal: {
@@ -71,6 +72,7 @@ export const kit = {
     brand: 'SIRA',
     tagFormat: 'Carré',
     tagStreak: 'Série ×4',
+    tagRecord: 'Nouveau record perso !',
     revealAnswer: 'Tô',
     regionDone: 'Guiriko',
     regionCurrent: 'Bankui',

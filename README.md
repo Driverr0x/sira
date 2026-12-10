@@ -56,6 +56,7 @@ npm run dev
 Ouvre l'adresse affichée (en général **http://localhost:5173**) dans Chrome ou Edge. Pour voir le jeu comme sur un téléphone : `F12`, puis l'icône téléphone (« Toggle device toolbar »), et choisis une largeur de 375 px.
 
 - **`/kit`** (http://localhost:5173/kit) : tous les composants de l'interface, dans tous leurs états. C'est la référence visuelle de l'équipe. Cette page n'existe qu'en dev.
+- **`/dev/*`** : prévisualisation isolée des écrans et modales en dev (ex. `/dev/run-termine`, `/dev/temps-ecoule`, `/dev/pas-assez-de-cauris`).
 - Le serveur recharge la page tout seul quand tu enregistres un fichier. `Ctrl + C` dans le terminal pour l'arrêter.
 
 ---
@@ -139,7 +140,8 @@ Puis ouvre http://localhost:4173 : Chrome propose l'installation dans la barre d
    ```
 
 4. Commite en français, à l'impératif (« Ajoute la modale Indice »), pousse, et ouvre une Pull Request vers `main`. **Jamais de commit directement sur `main`.**
-5. GitHub Actions relance tout seul `lint`, `test`, `build` et `content -- --check` sur ta PR (onglet « Checks »). **On ne fusionne que si la CI est verte** ; si elle est rouge, ouvre le détail, corrige et pousse à nouveau sur la même branche.
+5. GitHub Actions relance tout seul `lint`, `test`, `build` et `content -- --check` sur ta PR (onglet « Checks »). **La fusion est bloquée tant que la CI n'est pas verte** (`main` est protégée) ; si elle est rouge, ouvre le détail, corrige et pousse à nouveau sur la même branche.
+6. **Il faut aussi une approbation** d'un membre avec droits d'écriture (onglet « Files changed » → « Review changes » → « Approve »). On ne peut pas approuver sa propre PR : demande une relecture. Une fois la CI verte et la PR approuvée, clique sur « Merge pull request ».
 
 ---
 
@@ -149,7 +151,7 @@ Puis ouvre http://localhost:4173 : Chrome propose l'installation dans la barre d
 src/
   engine/       règles du jeu, en TypeScript pur et testé (pas de Vue, pas de Dexie)
   stores/       Pinia : relie les règles, la sauvegarde et les écrans
-  db/           sauvegarde locale (Dexie / IndexedDB) et ses versions
+  db/           sauvegarde locale (Dexie / IndexedDB), persistance du stockage et ses versions
   config/       game.json (chiffres du jeu), features.ts (interrupteurs), ui.ts (délais)
   content/      puzzles.json, GÉNÉRÉ par npm run content (ne pas l'éditer)
   components/   composants réutilisables (visibles sur /kit)

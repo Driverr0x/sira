@@ -1,4 +1,5 @@
 import type { RegionStatus } from '@/engine/classic'
+import type { HintId } from '@/engine/config'
 
 const numberFormat = new Intl.NumberFormat('fr-FR')
 const plural = (count: number, one: string, many: string) => (Math.abs(count) > 1 ? many : one)
@@ -154,11 +155,71 @@ export const fr = {
     button: 'Continuer',
   },
 
+  notEnoughCauris: {
+    title: 'Pas assez de Cauris',
+    /** La phrase est découpée en morceaux pour que l'écran mette les deux nombres en gras. */
+    need: (cost: number, balance: number) => ({
+      before: 'Il te faut ',
+      cost: numberFormat.format(cost),
+      middle: ` ${plural(cost, 'Cauri', 'Cauris')} pour cet indice (tu en as `,
+      balance: numberFormat.format(balance),
+      after: ').',
+    }),
+    hint: 'Gagnes-en en répondant juste ou en terminant une région.',
+    button: 'Continuer sans indice',
+  },
+
+  championLocked: {
+    title: 'Champion verrouillé',
+    text: (required: number) =>
+      `Atteins ${numberFormat.format(required)} ${plural(required, 'point', 'points')} en Classique pour débloquer ce mode.`,
+    progress: (points: number, required: number) =>
+      `${numberFormat.format(points)} / ${numberFormat.format(required)} ${plural(required, 'point', 'points')}`,
+    button: 'Jouer en Classique',
+  },
+
+  hint: {
+    title: 'Utiliser un indice',
+    labels: {
+      eliminer_2: 'Éliminer 2 mauvaises réponses',
+      retirer_leurre: 'Retirer un leurre',
+      placer_lettre: 'Placer une lettre',
+    } satisfies Record<HintId, string>,
+    missing: (amount: number) => `il te manque ${numberFormat.format(amount)}`,
+    nothingLeft: 'plus rien à retirer',
+    close: 'Fermer',
+  },
+
+  library: {
+    title: 'Bibliothèque',
+    subtitle: (count: number) => `Anecdotes débloquées · ${count}`,
+    titleCard: 'Titre : Griot du Faso',
+    titleProgress: (done: number, total: number) =>
+      `${done >= total ? 'obtenu' : 'en cours'} · ${done}/${total} ${plural(total, 'région', 'régions')}`,
+    empty: 'Réussis des énigmes pour débloquer des anecdotes.',
+    locked: 'Anecdote verrouillée',
+  },
+
   regionDone: {
     title: 'Région terminée !',
     bonusLabel: 'Cauris · bonus région',
     next: 'Région suivante',
     backToMap: 'Retour à la carte',
+  },
+
+  runDone: {
+    eyebrow: 'Champion',
+    title: 'Run terminé',
+    score: (n: number) => numberFormat.format(n),
+    scoreLabel: 'Score',
+    record: 'Nouveau record perso !',
+    correct: 'Bonnes réponses',
+    correctValue: (correct: number, total: number) =>
+      `${numberFormat.format(correct)}/${numberFormat.format(total)}`,
+    bestStreak: 'Série max',
+    streakValue: (n: number) => `×${numberFormat.format(n)}`,
+    replay: 'Rejouer',
+    backToHub: 'Retour au hub',
   },
 
   errors: {

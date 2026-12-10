@@ -5,9 +5,9 @@
 // La tâche qui construit une fonctionnalité passe son interrupteur à true dans sa propre PR.
 export const features = {
   /** Bouton Indice et modale « Utiliser un indice » dans l'écran Question. */
-  hints: false,
+  hints: true,
   /** Bibliothèque des anecdotes, et son accès depuis le Hub. */
-  library: false,
+  library: true,
   /** Écran Paramètres (son, réinitialisation). */
   settings: true,
   /** Mode Champion (sinon sa carte du Hub est verrouillée avec « Bientôt »). */
@@ -21,7 +21,7 @@ export const features = {
   /** Duel par Code Défi envoyé sur WhatsApp. */
   duelWhatsapp: false,
   /** Demande au navigateur de ne pas effacer la sauvegarde (navigator.storage.persist). */
-  persistStorage: false,
+  persistStorage: true,
 } as const satisfies Record<string, boolean>
 
 export type Feature = keyof typeof features

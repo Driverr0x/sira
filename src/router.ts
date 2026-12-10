@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { catalog } from '@/content/catalog'
+import { features } from '@/config/features'
 import { useGameStore } from '@/stores/game'
 import { usePlayerStore } from '@/stores/player'
 import { useProgressStore } from '@/stores/progress'
@@ -59,6 +60,30 @@ if (import.meta.env.DEV) {
     path: '/dev/temps-ecoule',
     component: () => import('@/screens/TimeUpModal.vue'),
     props: { open: true, answer: 'Bankui' },
+  })
+  routes.push({
+    path: '/dev/pas-assez-de-cauris',
+    component: () => import('@/screens/NotEnoughCaurisModal.vue'),
+    props: { open: true, cost: 15, balance: 8 },
+  })
+  routes.push({
+    path: '/dev/champion-verrouille',
+    component: () => import('@/screens/ChampionLockedModal.vue'),
+    props: { open: true, points: 62, required: 100 },
+  })
+  routes.push({
+    path: '/dev/run-termine',
+    component: () => import('@/screens/RunDoneScreen.vue'),
+    props: { score: 145, isRecord: true, correct: 12, total: 15, bestStreak: 6 },
+  })
+}
+
+// Bibliothèque : la route n'existe que si la fonctionnalité est livrée (src/config/features.ts).
+if (features.library) {
+  routes.push({
+    path: '/bibliotheque',
+    name: 'library',
+    component: () => import('@/screens/LibraryScreen.vue'),
   })
 }
 
